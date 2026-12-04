@@ -14,7 +14,7 @@
       "dashboard": "The commercial dashboard license has expired. This dashboard is currently unavailable."
     }
   },
-  "title": "BISHENG",
+  "title": "NestAI",
   "bisheng": "{{bisheng}}",
   "linsight": "{{linsight}}",
   "prompt": "Confirmation",
@@ -193,7 +193,7 @@
     "registrationSuccess": "Registration successful. Please enter your password to log in",
     "pleaseEnterCaptcha": "Please enter captcha",
     "otherMethods": "Other login methods",
-    "bottomText": "Bisheng"
+    "bottomText": "NextAI"
   },
   "menu": {
     "tenant": "Tenant",

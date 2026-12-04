@@ -68,11 +68,17 @@ def _builtin_config() -> BrandConfig:
     return config
 
 
+LEGACY_OFFICIAL_BRAND_NAMES = {"BISHENG", "Bisheng", "bisheng"}
+
 def _merge_text(default_text: BrandText, value: Any) -> BrandText:
     if not isinstance(value, dict):
         return deepcopy(default_text)
     zh = str(value.get("zh") or "").strip()
     en = str(value.get("en") or "").strip()
+    if zh in LEGACY_OFFICIAL_BRAND_NAMES:
+        zh = ""
+    if en in LEGACY_OFFICIAL_BRAND_NAMES:
+        en = ""
     return BrandText(
         zh=zh or default_text.zh,
         en=en or default_text.en,
