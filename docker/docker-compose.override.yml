@@ -1,0 +1,17 @@
+# Local-only override for this machine.
+#
+# Host ports 3306 and 6379 are already taken by other local stacks
+# (vnb-mysql / vnb-redis), so publish BISHENG's MySQL and Redis on
+# alternate host ports. The containers keep talking over the compose
+# network as "mysql:3306" and "redis:6379", exactly as
+# docker/bisheng/config/config.yaml expects, so nothing else changes.
+#
+# `ports` concatenates across files by default, so !override is required
+# to replace the base file's mapping instead of adding to it.
+services:
+  mysql:
+    ports: !override
+      - "13306:3306"
+  redis:
+    ports: !override
+      - "16379:6379"
