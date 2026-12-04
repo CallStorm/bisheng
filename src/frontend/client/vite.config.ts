@@ -280,8 +280,11 @@ export default defineConfig(({ command, mode }) => {
             if (!firstScreenModules) {
               firstScreenModules = new Set();
               const root = path.join(__dirname, 'src/main.jsx');
-              if (!getModuleInfo(root)) throw new Error(`manualChunks: first-screen root not found: ${root}`);
-              const queue = [root];
+              // Rollup keys modules by their id, which uses forward slashes on
+              // every platform; a Windows path with backslashes never matches.
+              const rootId = root.replace(/\\/g, '/');
+              if (!getModuleInfo(rootId)) throw new Error(`manualChunks: first-screen root not found: ${root}`);
+              const queue = [rootId];
               while (queue.length) {
                 const current = queue.pop()!;
                 if (firstScreenModules.has(current)) continue;
